@@ -1,0 +1,18 @@
+# Local raw camera originals (optimized versions live in /public)
+Assets
+
+# Dependencies & build output
+node_modules
+dist
+dist-ssr
+
+# Local env & Vercel metadata
+.vercel
+.env
+.env.*
+*.local
+!.env.example
+
+# OS junk
+.DS_Store
+Thumbs.db

@@ -1,0 +1,6 @@
+Assets
+dist
+node_modules
+.git
+.env
+.env.*

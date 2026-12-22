@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #060606;
+  --color-obsidian-soft: #0b0b0b;
+  --color-obsidian-card: #100f0d;
+  --color-gold: #d4af37;
+  --color-gold-light: #f1d48a;
+  --color-gold-champagne: #f6e3ad;
+  --color-gold-antique: #9c7a24;
+  --color-gold-deep: #6b5317;
+  --color-ivory: #f4efe6;
+  --color-stone: #a9a192;
+  --color-muted: #70695d;
+
+  --font-display: "Cinzel", Georgia, serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #060606;
+    color: #f4efe6;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #060606;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(212, 175, 55, 0.08), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 35%, rgba(181, 137, 42, 0.04), transparent 55%);
+  }
+
+  ::selection {
+    background: rgba(212, 175, 55, 0.32);
+    color: #f6e3ad;
+  }
+
+  /* Custom refined scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #060606;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(212, 175, 55, 0.38), rgba(156, 122, 36, 0.25));
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 175, 55, 0.58);
+  }
+}
+
+/* Luxury metallic gold text utility */
+.text-gold-gradient {
+  background: linear-gradient(125deg, #b88a28 0%, #f5dc99 42%, #d4af37 68%, #a67c1e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #b68826 0%, #f1d48a 46%, #c89828 100%);
+}
+
+.bg-gold-shimmer {
+  background: linear-gradient(
+    110deg,
+    #b68826 0%,
+    #d4af37 28%,
+    #f9e8b8 48%,
+    #d4af37 68%,
+    #9f761c 100%
+  );
+  background-size: 220% 100%;
+  transition: background-position 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s ease,
+    box-shadow 0.35s ease;
+}
+
+.bg-gold-shimmer:hover {
+  background-position: 100% 0%;
+  box-shadow: 0 0 32px rgba(212, 175, 55, 0.28);
+}
+
+.border-gold-hairline {
+  border-color: rgba(212, 175, 55, 0.2);
+}
+
+/* Subtle luxury film grain overlay */
+.film-grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-in {
+  animation: modal-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes drawer-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-right {
+  animation: drawer-in-right 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes drawer-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-left {
+  animation: drawer-in-left 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pulse-line {
+  0%,
+  100% {
+    transform: scaleY(0.5);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.animate-pulse-line {
+  transform-origin: top;
+  animation: pulse-line 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-float-slow,
+  .animate-fade-up,
+  .animate-pulse-line {
+    animation: none !important;
+  }
+}
+
+/* Blend dark-background product shots seamlessly into pure obsidian frames */
+.studio-vignette {
+  position: relative;
+}
+
+.studio-vignette::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 92% 92% at 50% 48%, transparent 56%, rgba(6, 6, 6, 0.65) 100%);
+}
