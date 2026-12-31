@@ -53,7 +53,7 @@ export function SearchOverlay({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-16 sm:pt-24" role="dialog" aria-modal="true" aria-label="Search archive">
+    <div className="fixed inset-0 z-50 flex items-start justify-center px-3 pt-12 sm:px-4 sm:pt-24" role="dialog" aria-modal="true" aria-label="Search archive">
       <div className="absolute inset-0 bg-black/88 backdrop-blur-md" onClick={onClose} />
 
       <div className="animate-modal-in relative w-full max-w-2xl overflow-hidden rounded-sm border border-[#d4af37]/30 bg-[#090807] shadow-2xl">
@@ -98,18 +98,18 @@ export function SearchOverlay({
                     <img
                       src={prod.images[0].src}
                       alt={prod.name}
-                      className="h-18 w-13 rounded-sm object-cover object-top bg-black"
+                      className="h-18 w-13 shrink-0 rounded-sm object-cover object-top bg-black"
                     />
-                    <div className="flex-1">
+                    <div className="min-w-0 flex-1">
                       <p className="font-mono text-[10px] tracking-[0.2em] text-[#d4af37] uppercase">
                         {prod.categoryLabel}
                       </p>
-                      <p className="mt-0.5 font-display text-sm text-[#f4efe6] group-hover:text-[#f1d48a]">
+                      <p className="mt-0.5 truncate font-display text-sm text-[#f4efe6] group-hover:text-[#f1d48a]">
                         {prod.name}
                       </p>
-                      <p className="text-xs text-[#8f8779]">{prod.colorway}</p>
+                      <p className="truncate text-xs text-[#8f8779]">{prod.colorway}</p>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex shrink-0 items-center gap-2">
                       <span className="font-mono text-sm text-[#f1d48a]">
                         {formatPrice(prod.priceInr, currency)}
                       </span>

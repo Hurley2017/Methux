@@ -9,7 +9,7 @@ interface LookbookSectionProps {
 
 export function LookbookSection({ entries, onOpenLightbox }: LookbookSectionProps) {
   return (
-    <section id="lookbook" className="relative scroll-mt-20 py-20 sm:py-28">
+    <section id="lookbook" className="relative scroll-mt-20 overflow-x-clip py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="mb-12 flex flex-col items-start justify-between gap-4 border-b border-[#d4af37]/15 pb-8 sm:flex-row sm:items-end">
           <div>
@@ -30,13 +30,13 @@ export function LookbookSection({ entries, onOpenLightbox }: LookbookSectionProp
         </div>
 
         {/* 3x3 Balanced Editorial Gallery */}
-        <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-5 md:grid-cols-3">
           {entries.map((entry, idx) => (
             <button
               key={entry.id}
               type="button"
               onClick={() => onOpenLightbox(idx)}
-              className={`group relative overflow-hidden rounded-sm border border-white/[0.07] bg-[#030303] text-left transition duration-500 hover:border-[#d4af37]/55 cursor-pointer ${
+              className={`group relative min-w-0 overflow-hidden rounded-sm border border-white/[0.07] bg-[#030303] text-left transition duration-500 hover:border-[#d4af37]/55 cursor-pointer ${
                 idx === 1 ? 'md:row-span-1' : ''
               }`}
               aria-label={`Open look ${entry.lookNumber}: ${entry.productName} ${entry.angle}`}

@@ -10,7 +10,7 @@ export function FaqSection({ onOpenSizeGuide }: FaqSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="relative scroll-mt-20 py-20 sm:py-28">
+    <section id="faq" className="relative scroll-mt-20 overflow-x-clip py-20 sm:py-28">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-10">
         <div className="flex flex-col items-start justify-between gap-5 border-b border-[#d4af37]/15 pb-8 sm:flex-row sm:items-end">
           <div>
@@ -44,13 +44,13 @@ export function FaqSection({ onOpenSizeGuide }: FaqSectionProps) {
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-6 py-6 text-left transition hover:text-[#f1d48a] cursor-pointer"
+                  className="flex w-full items-center justify-between gap-3 py-5 text-left transition hover:text-[#f1d48a] sm:gap-6 sm:py-6 cursor-pointer"
                 >
-                  <span className="flex items-center gap-4">
-                    <span className="font-mono text-[10px] tracking-[0.2em] text-[#d4af37]/75">
+                  <span className="flex min-w-0 items-center gap-3 sm:gap-4">
+                    <span className="shrink-0 font-mono text-[10px] tracking-[0.2em] text-[#d4af37]/75">
                       0{idx + 1}
                     </span>
-                    <span className="font-display text-sm tracking-[0.06em] text-[#f4efe6] sm:text-base">
+                    <span className="font-display text-sm tracking-[0.05em] text-[#f4efe6] sm:text-base sm:tracking-[0.06em]">
                       {item.question}
                     </span>
                   </span>
@@ -61,8 +61,18 @@ export function FaqSection({ onOpenSizeGuide }: FaqSectionProps) {
                   />
                 </button>
                 {isOpen && (
-                  <div className="pb-6 pl-9 pr-6 text-sm leading-7 text-[#a9a192]">
-                    {item.answer}
+                  <div className="pr-2 pb-5 pl-7 text-sm leading-7 text-[#a9a192] sm:pr-6 sm:pb-6 sm:pl-9">
+                    <p>{item.answer}</p>
+                    {item.question === 'What is your exchange and return policy?' && (
+                      <p className="mt-3 border-l border-[#d4af37]/40 pl-3.5 font-editorial text-[15px] leading-relaxed italic text-[#c7bfb0]">
+                        <span className="font-mono text-[10px] not-italic tracking-[0.18em] text-[#d4af37] uppercase">
+                          FYI · Refund Policy —{' '}
+                        </span>
+                        With all due respect, refunds are strictly honored only under two conditions:
+                        (1) if the size is not correct, or (2) if the product is damaged from the
+                        factory.
+                      </p>
+                    )}
                   </div>
                 )}
               </div>

@@ -60,12 +60,12 @@ export function LightboxModal({
       </div>
 
       {/* Main Plate */}
-      <div className="relative flex max-h-[78vh] w-full max-w-4xl items-center justify-center">
+      <div className="relative flex max-h-[78dvh] w-full max-w-4xl items-center justify-center">
         <button
           type="button"
           onClick={() => onChangeIndex((activeIndex - 1 + entries.length) % entries.length)}
           aria-label="Previous look"
-          className="absolute left-0 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-[#d4af37]/35 bg-black/70 text-[#f1d48a] transition hover:bg-[#d4af37] hover:text-[#080705] sm:-left-14 cursor-pointer"
+          className="absolute left-2 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-[#d4af37]/35 bg-black/70 text-[#f1d48a] transition hover:bg-[#d4af37] hover:text-[#080705] sm:left-3 sm:h-11 sm:w-11 lg:-left-14 cursor-pointer"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -74,21 +74,21 @@ export function LightboxModal({
           key={entry.src}
           src={entry.src}
           alt={entry.alt}
-          className="max-h-[76vh] w-auto rounded-sm border border-[#d4af37]/25 object-contain shadow-[0_30px_100px_rgba(0,0,0,0.9)]"
+          className="max-h-[72dvh] w-auto max-w-full rounded-sm border border-[#d4af37]/25 object-contain shadow-[0_30px_100px_rgba(0,0,0,0.9)] sm:max-h-[76dvh]"
         />
 
         <button
           type="button"
           onClick={() => onChangeIndex((activeIndex + 1) % entries.length)}
           aria-label="Next look"
-          className="absolute right-0 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-[#d4af37]/35 bg-black/70 text-[#f1d48a] transition hover:bg-[#d4af37] hover:text-[#080705] sm:-right-14 cursor-pointer"
+          className="absolute right-2 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-[#d4af37]/35 bg-black/70 text-[#f1d48a] transition hover:bg-[#d4af37] hover:text-[#080705] sm:right-3 sm:h-11 sm:w-11 lg:-right-14 cursor-pointer"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
       </div>
 
       {/* Caption & Shop Trigger */}
-      <div className="absolute right-0 bottom-0 left-0 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] bg-[#060606]/90 px-5 py-4 sm:px-8">
+      <div className="absolute right-0 bottom-0 left-0 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-[#060606]/90 px-4 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:gap-4 sm:px-8 sm:py-4">
         <div>
           <p className="font-display text-base text-[#f4efe6]">{entry.productName}</p>
           <p className="font-mono text-[10px] tracking-[0.18em] text-[#9b9282] uppercase">

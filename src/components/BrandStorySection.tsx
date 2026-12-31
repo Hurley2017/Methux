@@ -30,8 +30,8 @@ export function BrandStorySection() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
           {/* Emblem Showcase */}
-          <div className="flex flex-col items-center lg:col-span-5">
-            <div className="relative flex aspect-square w-full max-w-[360px] items-center justify-center rounded-full border border-[#d4af37]/20 bg-radial from-[#151107] via-[#070604] to-transparent p-10">
+          <div className="flex min-w-0 flex-col items-center lg:col-span-5">
+            <div className="relative flex aspect-square w-full max-w-[260px] items-center justify-center rounded-full border border-[#d4af37]/20 bg-radial from-[#151107] via-[#070604] to-transparent p-7 sm:max-w-[360px] sm:p-10">
               <div className="pointer-events-none absolute inset-3 rounded-full border border-[#d4af37]/15 border-dashed" />
               <img
                 src={BRAND_CONFIG.logoFull}
@@ -49,7 +49,7 @@ export function BrandStorySection() {
           </div>
 
           {/* Story Copy */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <p className="font-mono text-[10px] tracking-[0.3em] text-[#d4af37] uppercase">
               The House of Methux
             </p>
@@ -73,7 +73,7 @@ export function BrandStorySection() {
                 return (
                   <div
                     key={pillar.title}
-                    className="rounded-sm border border-[#d4af37]/18 bg-[#0b0a08]/90 p-5 transition hover:border-[#d4af37]/45"
+                    className="min-w-0 rounded-sm border border-[#d4af37]/18 bg-[#0b0a08]/90 p-5 transition hover:border-[#d4af37]/45"
                   >
                     <div className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#d4af37]/30 bg-[#d4af37]/10 text-[#f1d48a]">
                       <Icon className="h-4.5 w-4.5" strokeWidth={1.6} />

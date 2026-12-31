@@ -70,69 +70,69 @@ export function Hero({ products, currency, onSelectProduct }: HeroProps) {
           backgroundSize: '84px 84px',
         }}
       />
-      <div className="pointer-events-none absolute -top-32 right-0 h-[640px] w-[640px] rounded-full bg-[#d4af37]/[0.11] blur-[140px]" />
-      <div className="pointer-events-none absolute bottom-0 left-[-12%] h-[420px] w-[420px] rounded-full bg-[#9c7a24]/[0.09] blur-[120px]" />
+      <div className="pointer-events-none absolute -top-32 right-0 h-[360px] w-[360px] rounded-full bg-[#d4af37]/[0.11] blur-[110px] sm:h-[640px] sm:w-[640px] sm:blur-[140px]" />
+      <div className="pointer-events-none absolute bottom-0 left-[-12%] h-[280px] w-[280px] rounded-full bg-[#9c7a24]/[0.09] blur-[90px] sm:h-[420px] sm:w-[420px] sm:blur-[120px]" />
 
-      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 pt-10 pb-16 sm:px-6 lg:min-h-[calc(100vh-112px)] lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-12">
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 pt-8 pb-14 sm:px-6 sm:pt-10 sm:pb-16 lg:min-h-[calc(100vh-112px)] lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-12">
         {/* Left Editorial Column */}
-        <div className="animate-fade-up flex flex-col items-start lg:col-span-6 xl:col-span-7">
-          <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#d4af37]/30 bg-[#d4af37]/[0.07] px-4 py-1.5 backdrop-blur-sm">
-            <Sparkles className="h-3 w-3 text-[#f1d48a]" />
-            <span className="font-mono text-[10px] tracking-[0.26em] text-[#f1d48a] uppercase">
+        <div className="animate-fade-up flex min-w-0 flex-col items-start lg:col-span-6 xl:col-span-7">
+          <div className="mb-5 inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#d4af37]/30 bg-[#d4af37]/[0.07] px-3 py-1.5 backdrop-blur-sm sm:mb-6 sm:gap-2.5 sm:px-4">
+            <Sparkles className="h-3 w-3 shrink-0 text-[#f1d48a]" />
+            <span className="truncate font-mono text-[8.5px] tracking-[0.14em] text-[#f1d48a] uppercase sm:text-[10px] sm:tracking-[0.26em]">
               {BRAND_CONFIG.subtitle}
             </span>
           </div>
 
-          <h1 className="font-display text-[clamp(2.6rem,6vw,5.4rem)] leading-[0.98] font-medium tracking-[0.06em] text-[#f4efe6] uppercase">
+          <h1 className="font-display text-[clamp(2.25rem,8.5vw,5.4rem)] leading-[0.98] font-medium tracking-[0.05em] text-[#f4efe6] uppercase sm:tracking-[0.06em]">
             Mythos
             <br />
-            <span className="font-editorial text-[clamp(3rem,6.8vw,6.1rem)] leading-[0.92] font-normal italic tracking-normal text-gold-gradient lowercase">
+            <span className="font-editorial text-[clamp(2.55rem,9.5vw,6.1rem)] leading-[0.92] font-normal italic tracking-normal text-gold-gradient lowercase">
               meets the
             </span>
             <br />
             Asphalt
           </h1>
 
-          <p className="mt-6 max-w-xl text-sm leading-relaxed text-[#b2aa9c] sm:text-base">
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#b2aa9c] sm:mt-6 sm:text-base">
             Born offline in the streets. Cast online in obsidian and gold. Heavyweight
             drop-shoulder graphic tees and contrast-stitch raglans—captured in studio
             stills and live 360° reels straight from our first limited batch.
           </p>
 
           {/* CTA Buttons */}
-          <div className="mt-9 flex flex-wrap items-center gap-4">
+          <div className="mt-8 flex w-full flex-col items-stretch gap-3 sm:mt-9 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             <a
               href="#shop"
-              className="bg-gold-shimmer inline-flex items-center gap-3 rounded-full px-8 py-4 text-xs font-semibold tracking-[0.22em] text-[#090806] uppercase"
+              className="bg-gold-shimmer inline-flex items-center justify-center gap-3 rounded-full px-6 py-3.5 text-xs font-semibold tracking-[0.2em] text-[#090806] uppercase sm:px-8 sm:py-4 sm:tracking-[0.22em]"
             >
               Explore Drop 01
               <ArrowRight className="h-4 w-4" />
             </a>
             <a
               href="#reels"
-              className="inline-flex items-center gap-2.5 rounded-full border border-[#d4af37]/40 bg-transparent px-7 py-4 text-xs font-medium tracking-[0.22em] text-[#f1d48a] uppercase transition hover:border-[#f1d48a] hover:bg-[#d4af37]/10"
+              className="inline-flex items-center justify-center gap-2.5 rounded-full border border-[#d4af37]/40 bg-transparent px-6 py-3.5 text-xs font-medium tracking-[0.2em] text-[#f1d48a] uppercase transition hover:border-[#f1d48a] hover:bg-[#d4af37]/10 sm:px-7 sm:py-4 sm:tracking-[0.22em]"
             >
               Watch Reels
             </a>
           </div>
 
           {/* Drop Highlights Strip */}
-          <div className="mt-12 grid w-full max-w-lg grid-cols-3 gap-6 border-t border-white/[0.08] pt-6">
-            <div>
-              <p className="font-display text-xl text-[#f1d48a] sm:text-2xl">03</p>
-              <p className="mt-1 font-mono text-[10px] tracking-[0.2em] text-[#8c8476] uppercase">
+          <div className="mt-10 grid w-full max-w-lg grid-cols-3 gap-3 border-t border-white/[0.08] pt-5 sm:mt-12 sm:gap-6 sm:pt-6">
+            <div className="min-w-0">
+              <p className="font-display text-lg text-[#f1d48a] sm:text-2xl">03</p>
+              <p className="mt-1 font-mono text-[9px] tracking-[0.12em] text-[#8c8476] uppercase sm:text-[10px] sm:tracking-[0.2em]">
                 Flagship Cuts
               </p>
             </div>
-            <div>
-              <p className="font-display text-xl text-[#f1d48a] sm:text-2xl">03</p>
-              <p className="mt-1 font-mono text-[10px] tracking-[0.2em] text-[#8c8476] uppercase">
+            <div className="min-w-0">
+              <p className="font-display text-lg text-[#f1d48a] sm:text-2xl">03</p>
+              <p className="mt-1 font-mono text-[9px] tracking-[0.12em] text-[#8c8476] uppercase sm:text-[10px] sm:tracking-[0.2em]">
                 Studio Reels
               </p>
             </div>
-            <div>
-              <p className="font-display text-xl text-[#f1d48a] sm:text-2xl">09</p>
-              <p className="mt-1 font-mono text-[10px] tracking-[0.2em] text-[#8c8476] uppercase">
+            <div className="min-w-0">
+              <p className="font-display text-lg text-[#f1d48a] sm:text-2xl">09</p>
+              <p className="mt-1 font-mono text-[9px] tracking-[0.12em] text-[#8c8476] uppercase sm:text-[10px] sm:tracking-[0.2em]">
                 Studio Plates
               </p>
             </div>
@@ -140,11 +140,11 @@ export function Hero({ products, currency, onSelectProduct }: HeroProps) {
         </div>
 
         {/* Right Spotlight Column */}
-        <div className="relative lg:col-span-6 xl:col-span-5">
+        <div className="relative min-w-0 px-1.5 sm:px-0 lg:col-span-6 xl:col-span-5">
           <div className="relative mx-auto max-w-[420px]">
             {/* Ambient gilded corner brackets */}
-            <div className="pointer-events-none absolute -top-2.5 -left-2.5 z-20 h-9 w-9 border-t border-l border-[#d4af37]/75" />
-            <div className="pointer-events-none absolute -right-2.5 -bottom-2.5 z-20 h-9 w-9 border-r border-b border-[#d4af37]/75" />
+            <div className="pointer-events-none absolute -top-2 -left-2 z-20 h-7 w-7 border-t border-l border-[#d4af37]/75 sm:-top-2.5 sm:-left-2.5 sm:h-9 sm:w-9" />
+            <div className="pointer-events-none absolute -right-2 -bottom-2 z-20 h-7 w-7 border-r border-b border-[#d4af37]/75 sm:-right-2.5 sm:-bottom-2.5 sm:h-9 sm:w-9" />
 
             {/* Subtle gold rim glow */}
             <div className="pointer-events-none absolute -inset-px rounded-sm bg-gradient-to-br from-[#d4af37]/40 via-transparent to-[#d4af37]/25 opacity-60 blur-[1px]" />
@@ -202,17 +202,17 @@ export function Hero({ products, currency, onSelectProduct }: HeroProps) {
                 </div>
 
                 {/* Bottom info overlay */}
-                <div className="absolute right-0 bottom-0 left-0 p-5">
-                  <div className="flex items-end justify-between gap-4">
-                    <div>
-                      <p className="font-mono text-[10px] tracking-[0.24em] text-[#d4af37] uppercase">
+                <div className="absolute right-0 bottom-0 left-0 p-4 sm:p-5">
+                  <div className="flex items-end justify-between gap-3 sm:gap-4">
+                    <div className="min-w-0">
+                      <p className="truncate font-mono text-[9px] tracking-[0.2em] text-[#d4af37] uppercase sm:text-[10px] sm:tracking-[0.24em]">
                         Piece {activeProduct.indexLabel} · {activeProduct.categoryLabel}
                       </p>
                       <h2 className="mt-1 font-display text-lg tracking-[0.06em] text-[#f4efe6] uppercase sm:text-xl">
                         {activeProduct.shortName}
                       </h2>
                     </div>
-                    <div className="text-right">
+                    <div className="shrink-0 text-right">
                       <p className="font-mono text-base font-medium text-[#f1d48a]">
                         {formatPrice(activeProduct.priceInr, currency)}
                       </p>

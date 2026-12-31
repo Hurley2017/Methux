@@ -1,7 +1,8 @@
-import { Check, Minus, Pause, Play, Plus, Ruler, ShieldCheck, ShoppingBag, Truck, Volume2, VolumeX, X, ZoomIn } from 'lucide-react';
+import { ArrowLeft, Check, Minus, Pause, Play, Plus, Ruler, ShieldCheck, ShoppingBag, Truck, Volume2, VolumeX, X, ZoomIn } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { CurrencyCode, GarmentSize, Product } from '../types';
 import { formatPrice } from '../utils/format';
+import { buildImageSrcSet, toMobileSrc } from '../utils/images';
 
 interface ProductModalProps {
   product: Product | null;
@@ -29,7 +30,9 @@ export function ProductModal({
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState<InfoTab>('details');
   const [zoomed, setZoomed] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const mobileScrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (product) {
@@ -38,10 +41,14 @@ export function ProductModal({
       setIsPlaying(true);
       setIsMuted(true);
       setVideoProgress(0);
+      setVideoReady(false);
       setSelectedSize('L');
       setQuantity(1);
       setActiveTab('details');
       setZoomed(false);
+      if (mobileScrollRef.current) {
+        mobileScrollRef.current.scrollTop = 0;
+      }
     }
   }, [product]);
 
@@ -67,37 +74,87 @@ export function ProductModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6"
+      className="fixed inset-0 z-50 flex flex-col bg-[#060606] lg:flex-row lg:items-center lg:justify-center lg:bg-transparent lg:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={product.name}
     >
-      <div className="absolute inset-0 bg-black/88 backdrop-blur-md" onClick={onClose} />
+      {/* Desktop Backdrop (hidden on mobile full-page view) */}
+      <div
+        className="hidden lg:absolute lg:inset-0 lg:block lg:bg-black/88 lg:backdrop-blur-md"
+        onClick={onClose}
+      />
 
-      <div className="animate-modal-in relative grid max-h-[94vh] w-full max-w-5xl grid-cols-1 overflow-y-auto rounded-sm border border-[#d4af37]/30 bg-[#090807] shadow-[0_30px_90px_rgba(0,0,0,0.9)] lg:grid-cols-12 lg:overflow-hidden">
-        {/* Close button */}
+      {/* Mobile Sticky Top Header */}
+      <header className="relative z-30 flex shrink-0 items-center justify-between gap-2 border-b border-[#d4af37]/20 bg-[#060606]/95 px-3 py-3 pt-[max(0.75rem,env(safe-area-inset-top))] backdrop-blur-md lg:hidden">
+        <button
+          type="button"
+          onClick={onClose}
+          className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-[#d4af37]/25 bg-[#0e0c09] px-3 font-mono text-[10px] tracking-[0.16em] text-[#f1d48a] uppercase transition hover:border-[#f1d48a] cursor-pointer"
+          aria-label="Back to collection"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Back
+        </button>
+
+        <div className="min-w-0 flex-1 px-1 text-center">
+          <p className="truncate font-display text-xs tracking-[0.1em] text-[#f4efe6] uppercase">
+            {product.shortName}
+          </p>
+          <p className="truncate font-mono text-[9px] tracking-[0.18em] text-[#d4af37] uppercase">
+            {product.sku}
+          </p>
+        </div>
+
         <button
           type="button"
           onClick={onClose}
           aria-label="Close product details"
-          className="absolute top-4 right-4 z-30 flex h-10 w-10 items-center justify-center rounded-full border border-[#d4af37]/30 bg-black/75 text-[#f4efe6] backdrop-blur-md transition hover:border-[#f1d48a] hover:text-[#f1d48a] cursor-pointer"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#0e0c09] text-[#f4efe6] transition hover:border-[#d4af37]/60 hover:text-[#f1d48a] cursor-pointer"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </header>
+
+      {/* Main Content Container: Full-page scroll on mobile, centered split modal on desktop */}
+      <div
+        ref={mobileScrollRef}
+        className="relative grid min-h-0 flex-1 grid-cols-1 overflow-x-hidden overflow-y-auto overscroll-contain bg-[#060606] lg:max-h-[92dvh] lg:w-full lg:max-w-5xl lg:flex-none lg:grid-cols-12 lg:overflow-hidden lg:rounded-sm lg:border lg:border-[#d4af37]/30 lg:bg-[#090807] lg:shadow-[0_30px_90px_rgba(0,0,0,0.9)]"
+      >
+        {/* Desktop Close button */}
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close product details"
+          className="hidden lg:absolute lg:top-4 lg:right-4 lg:z-30 lg:flex lg:h-10 lg:w-10 lg:items-center lg:justify-center lg:rounded-full lg:border lg:border-[#d4af37]/30 lg:bg-black/75 lg:text-[#f4efe6] lg:backdrop-blur-md lg:transition lg:hover:border-[#f1d48a] lg:hover:text-[#f1d48a] lg:cursor-pointer"
         >
           <X className="h-4 w-4" />
         </button>
 
         {/* Left: Multi-angle Studio Gallery + Reel */}
-        <div className="flex flex-col bg-[#020202] lg:col-span-6 lg:max-h-[92vh]">
+        <div className="flex min-w-0 flex-col bg-[#020202] lg:col-span-6 lg:max-h-[92dvh]">
           <div className="relative flex-1 overflow-hidden">
             {showingVideo && product.video ? (
-              <div className="relative aspect-[2/3] w-full overflow-hidden bg-black lg:aspect-auto lg:h-full lg:min-h-[540px]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden bg-black sm:aspect-[3/4] lg:aspect-auto lg:h-full lg:min-h-[540px]">
+                {/* Instant poster image underneath so media never looks blank while video loads */}
+                <img
+                  src={toMobileSrc(product.video.poster)}
+                  srcSet={buildImageSrcSet(product.video.poster)}
+                  sizes="(max-width: 1024px) 100vw, 512px"
+                  alt={product.name}
+                  decoding="async"
+                  className="h-full w-full object-cover object-top"
+                />
                 <video
                   ref={videoRef}
                   src={product.video.src}
-                  poster={product.video.poster}
+                  poster={toMobileSrc(product.video.poster)}
                   autoPlay
                   loop
                   muted={isMuted}
                   playsInline
+                  preload="metadata"
+                  onCanPlay={() => setVideoReady(true)}
                   onTimeUpdate={() => {
                     const el = videoRef.current;
                     if (el && el.duration) {
@@ -114,7 +171,9 @@ export function ProductModal({
                       setIsPlaying(false);
                     }
                   }}
-                  className="h-full w-full cursor-pointer object-cover object-top"
+                  className={`absolute inset-0 h-full w-full cursor-pointer object-cover object-top transition-opacity duration-300 ${
+                    videoReady ? 'opacity-100' : 'opacity-0'
+                  }`}
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/25" />
 
@@ -168,12 +227,14 @@ export function ProductModal({
               <button
                 type="button"
                 onClick={() => setZoomed((z) => !z)}
-                className="group relative block aspect-[2/3] w-full overflow-hidden lg:aspect-auto lg:h-full lg:min-h-[540px] cursor-zoom-in"
+                className="group relative block aspect-[4/5] w-full overflow-hidden sm:aspect-[3/4] lg:aspect-auto lg:h-full lg:min-h-[540px] cursor-zoom-in"
                 aria-label={zoomed ? 'Zoom out' : 'Zoom in'}
               >
                 <img
                   key={activeImage.src}
-                  src={activeImage.src}
+                  src={toMobileSrc(activeImage.src)}
+                  srcSet={buildImageSrcSet(activeImage.src)}
+                  sizes="(max-width: 1024px) 100vw, 512px"
                   alt={activeImage.alt}
                   className={`h-full w-full object-cover object-top transition-transform duration-500 ${
                     zoomed ? 'scale-150 cursor-zoom-out' : 'scale-100'
@@ -189,12 +250,13 @@ export function ProductModal({
 
           {/* Thumbnail strip (Reel + all still plates) */}
           {(product.video || product.images.length > 1) && (
-            <div className="flex gap-2 overflow-x-auto border-t border-white/[0.08] bg-[#070605] p-3">
+            <div className="no-scrollbar flex gap-2 overflow-x-auto border-t border-white/[0.08] bg-[#070605] p-3">
               {product.video && (
                 <button
                   type="button"
                   onClick={() => {
                     setShowingVideo(true);
+                    setVideoReady(false);
                     setIsPlaying(true);
                     setZoomed(false);
                   }}
@@ -206,7 +268,7 @@ export function ProductModal({
                   aria-label="Play studio reel video"
                 >
                   <img
-                    src={product.video.poster}
+                    src={toMobileSrc(product.video.poster)}
                     alt={`${product.shortName} reel preview`}
                     className="h-full w-full object-cover object-top opacity-70"
                   />
@@ -235,7 +297,7 @@ export function ProductModal({
                   }`}
                   aria-label={`View ${img.angle}`}
                 >
-                  <img src={img.src} alt={img.alt} className="h-full w-full object-cover object-top" />
+                  <img src={toMobileSrc(img.src)} alt={img.alt} className="h-full w-full object-cover object-top" />
                 </button>
               ))}
             </div>
@@ -243,8 +305,8 @@ export function ProductModal({
         </div>
 
         {/* Right: Product Info & Actions */}
-        <div className="flex flex-col p-6 sm:p-8 lg:col-span-6 lg:max-h-[92vh] lg:overflow-y-auto">
-          <div className="pr-10">
+        <div className="flex min-w-0 flex-col bg-[#060606] p-5 pb-8 sm:p-8 lg:col-span-6 lg:max-h-[92dvh] lg:overflow-y-auto lg:bg-[#090807] lg:pb-8">
+          <div className="lg:pr-10">
             <p className="font-mono text-[10px] tracking-[0.26em] text-[#d4af37] uppercase">
               {product.sku} · {product.categoryLabel}
             </p>
@@ -313,12 +375,12 @@ export function ProductModal({
           </div>
 
           {/* Quantity & Actions */}
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <div className="flex h-12 shrink-0 items-center justify-between rounded-full border border-[#d4af37]/25 bg-[#100e0b] px-2 sm:w-32">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-stretch">
+            <div className="flex h-12 w-full shrink-0 items-center justify-between rounded-full border border-[#d4af37]/25 bg-[#100e0b] px-2 sm:h-[52px] sm:w-32">
               <button
                 type="button"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                className="flex h-8 w-8 items-center justify-center rounded-full text-[#d8d0c2] hover:bg-white/[0.06] hover:text-[#f1d48a] cursor-pointer"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-[#d8d0c2] hover:bg-white/[0.06] hover:text-[#f1d48a] cursor-pointer"
                 aria-label="Decrease quantity"
               >
                 <Minus className="h-3.5 w-3.5" />
@@ -327,7 +389,7 @@ export function ProductModal({
               <button
                 type="button"
                 onClick={() => setQuantity((q) => Math.min(10, q + 1))}
-                className="flex h-8 w-8 items-center justify-center rounded-full text-[#d8d0c2] hover:bg-white/[0.06] hover:text-[#f1d48a] cursor-pointer"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-[#d8d0c2] hover:bg-white/[0.06] hover:text-[#f1d48a] cursor-pointer"
                 aria-label="Increase quantity"
               >
                 <Plus className="h-3.5 w-3.5" />
@@ -340,15 +402,17 @@ export function ProductModal({
                 onAddToCart(product, selectedSize, quantity, true);
                 onClose();
               }}
-              className="bg-gold-shimmer flex h-12 flex-1 items-center justify-center gap-2.5 rounded-full px-6 text-xs font-semibold tracking-[0.2em] text-[#080705] uppercase cursor-pointer"
+              className="bg-gold-shimmer flex min-h-[52px] w-full shrink-0 items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-xs font-semibold tracking-[0.2em] text-[#080705] uppercase sm:w-auto sm:flex-1 cursor-pointer"
             >
-              <ShoppingBag className="h-4 w-4" />
-              Add to Bag · {formatPrice(product.priceInr * quantity, currency)}
+              <ShoppingBag className="h-4 w-4 shrink-0" />
+              <span className="whitespace-nowrap">
+                Add to Bag · {formatPrice(product.priceInr * quantity, currency)}
+              </span>
             </button>
           </div>
 
           {/* Trust Micro-Row */}
-          <div className="mt-5 grid grid-cols-2 gap-3 rounded-sm border border-white/[0.07] bg-[#0e0c09] p-3.5">
+          <div className="mt-5 grid grid-cols-1 gap-2.5 rounded-sm border border-white/[0.07] bg-[#0e0c09] p-3.5 sm:grid-cols-2 sm:gap-3">
             <div className="flex items-center gap-2.5 text-[11px] text-[#c7bfb0]">
               <Truck className="h-4 w-4 shrink-0 text-[#d4af37]" />
               <span>Free India shipping ₹1,999+</span>
@@ -361,7 +425,7 @@ export function ProductModal({
 
           {/* Details / Care / Shipping Tabs */}
           <div className="mt-6">
-            <div className="flex gap-6 border-b border-white/[0.08]">
+            <div className="no-scrollbar flex gap-4 overflow-x-auto border-b border-white/[0.08] sm:gap-6">
               {(['details', 'care', 'shipping'] as InfoTab[]).map((tab) => (
                 <button
                   key={tab}
@@ -415,6 +479,30 @@ export function ProductModal({
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Mobile Sticky Bottom Purchase Bar (always within thumb reach) */}
+      <div className="relative z-30 flex shrink-0 items-center gap-3 border-t border-[#d4af37]/25 bg-[#090806]/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden">
+        <div className="shrink-0">
+          <p className="font-mono text-[9px] tracking-[0.18em] text-[#a9a192] uppercase">
+            Size {selectedSize} × {quantity}
+          </p>
+          <p className="font-mono text-sm font-semibold text-[#f1d48a]">
+            {formatPrice(product.priceInr * quantity, currency)}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => {
+            onAddToCart(product, selectedSize, quantity, true);
+            onClose();
+          }}
+          className="bg-gold-shimmer flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-semibold tracking-[0.18em] text-[#080705] uppercase cursor-pointer"
+        >
+          <ShoppingBag className="h-4 w-4 shrink-0" />
+          <span className="whitespace-nowrap">Add to Bag</span>
+        </button>
       </div>
     </div>
   );

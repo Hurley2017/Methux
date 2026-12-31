@@ -181,7 +181,7 @@ export default function App() {
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className="film-grain min-h-screen bg-[#060606] text-[#f4efe6]">
+    <div className="film-grain min-h-screen overflow-x-clip bg-[#060606] text-[#f4efe6]">
       <AnnouncementBar />
 
       <Navbar

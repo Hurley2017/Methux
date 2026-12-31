@@ -15,7 +15,7 @@ export function CraftSpotlight({ products, currency, onSelectProduct }: CraftSpo
   return (
     <section
       id="craft"
-      className="relative scroll-mt-20 border-y border-[#d4af37]/15 bg-[#040404] py-20 sm:py-28"
+      className="relative scroll-mt-20 overflow-x-clip border-y border-[#d4af37]/15 bg-[#040404] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="mb-16 text-center">
@@ -46,7 +46,7 @@ export function CraftSpotlight({ products, currency, onSelectProduct }: CraftSpo
                 className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16"
               >
                 {/* Photo Side */}
-                <div className={`lg:col-span-6 ${reversed ? 'lg:order-2' : 'lg:order-1'}`}>
+                <div className={`min-w-0 lg:col-span-6 ${reversed ? 'lg:order-2' : 'lg:order-1'}`}>
                   <button
                     type="button"
                     onClick={() => onSelectProduct(product)}
@@ -67,11 +67,11 @@ export function CraftSpotlight({ products, currency, onSelectProduct }: CraftSpo
                       />
                     </div>
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-                    <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between gap-3">
-                      <span className="font-mono text-[10px] tracking-[0.18em] text-[#e6d19a] uppercase">
+                    <div className="absolute right-3 bottom-3 left-3 flex flex-wrap items-center justify-between gap-2 sm:right-4 sm:bottom-4 sm:left-4 sm:gap-3">
+                      <span className="min-w-0 font-mono text-[9px] tracking-[0.14em] text-[#e6d19a] uppercase sm:text-[10px] sm:tracking-[0.18em]">
                         {sp.caption}
                       </span>
-                      <span className="rounded-full border border-[#d4af37]/40 bg-black/70 px-3 py-1 font-mono text-[9px] tracking-[0.2em] text-[#f1d48a] uppercase backdrop-blur-md">
+                      <span className="shrink-0 rounded-full border border-[#d4af37]/40 bg-black/70 px-2.5 py-1 font-mono text-[9px] tracking-[0.18em] text-[#f1d48a] uppercase backdrop-blur-md sm:px-3 sm:tracking-[0.2em]">
                         {image.angle}
                       </span>
                     </div>
@@ -79,7 +79,7 @@ export function CraftSpotlight({ products, currency, onSelectProduct }: CraftSpo
                 </div>
 
                 {/* Editorial Text Side */}
-                <div className={`lg:col-span-6 ${reversed ? 'lg:order-1' : 'lg:order-2'}`}>
+                <div className={`min-w-0 lg:col-span-6 ${reversed ? 'lg:order-1' : 'lg:order-2'}`}>
                   <p className="font-mono text-[10px] tracking-[0.3em] text-[#d4af37] uppercase">
                     {sp.eyebrow}
                   </p>

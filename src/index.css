@@ -26,10 +26,13 @@
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     color-scheme: dark;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
+    min-width: 0;
     background-color: #060606;
     background-image:
       radial-gradient(ellipse 80% 50% at 50% 0%, rgba(212, 175, 55, 0.08), transparent 60%),
@@ -221,6 +224,16 @@
   .animate-pulse-line {
     animation: none !important;
   }
+}
+
+/* Hide scrollbar on horizontal pill strips while keeping scroll usable */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Blend dark-background product shots seamlessly into pure obsidian frames */
