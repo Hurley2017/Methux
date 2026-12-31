@@ -29,12 +29,12 @@ export function Footer({
   };
 
   return (
-    <footer className="relative border-t border-[#d4af37]/20 bg-[#040403] pt-16 pb-10">
+    <footer className="relative overflow-x-clip border-t border-[#d4af37]/20 bg-[#040403] pt-14 pb-10 sm:pt-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-12 border-b border-white/[0.08] pb-14 md:grid-cols-12">
           {/* Brand Column */}
           <div className="md:col-span-5">
-            <a href="#top" className="inline-flex items-center gap-3">
+            <a href="#top" className="inline-flex max-w-full items-center gap-3">
               <img
                 src={BRAND_CONFIG.logoFull}
                 alt="METHUX Logo"
@@ -42,13 +42,13 @@ export function Footer({
                 height={734}
                 loading="lazy"
                 decoding="async"
-                className="h-16 w-auto object-contain"
+                className="h-12 w-auto shrink-0 object-contain sm:h-16"
               />
-              <div>
-                <p className="font-display text-2xl tracking-[0.26em] text-gold-gradient">
+              <div className="min-w-0">
+                <p className="font-display text-xl tracking-[0.2em] text-gold-gradient sm:text-2xl sm:tracking-[0.26em]">
                   {BRAND_CONFIG.name}
                 </p>
-                <p className="font-mono text-[10px] tracking-[0.22em] text-[#8f8779] uppercase">
+                <p className="font-mono text-[9px] tracking-[0.18em] text-[#8f8779] uppercase sm:text-[10px] sm:tracking-[0.22em]">
                   {BRAND_CONFIG.tagline}
                 </p>
               </div>
@@ -175,9 +175,9 @@ export function Footer({
         </div>
 
         {/* Bottom Legal Row */}
-        <div className="flex flex-col items-center justify-between gap-4 pt-8 text-[11px] text-[#7f7769] sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 pt-8 text-center text-[11px] text-[#7f7769] sm:flex-row sm:text-left">
           <p>© {new Date().getFullYear()} {BRAND_CONFIG.name}. All rights reserved.</p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <span className="font-mono text-[10px] tracking-[0.18em] text-[#9b8a5c] uppercase">
               Code: {BRAND_CONFIG.promoCode.code} ({BRAND_CONFIG.promoCode.discountPercent}% off)
             </span>

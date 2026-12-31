@@ -89,7 +89,7 @@ function ReelCard({
   };
 
   return (
-    <article ref={containerRef} className="group flex flex-col">
+    <article ref={containerRef} className="group mx-auto flex w-full max-w-[380px] min-w-0 flex-col sm:max-w-none">
       <div className="relative overflow-hidden rounded-sm border border-[#d4af37]/20 bg-[#020202] transition duration-500 hover:border-[#d4af37]/55 hover:shadow-[0_24px_70px_rgba(0,0,0,0.85)]">
         {/* Corner gold brackets */}
         <div className="pointer-events-none absolute top-2 left-2 z-20 h-5 w-5 border-t border-l border-[#d4af37]/55 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
@@ -213,9 +213,9 @@ export function MotionReelsSection({
   return (
     <section
       id="reels"
-      className="relative scroll-mt-20 border-t border-[#d4af37]/15 bg-[#030302] py-20 sm:py-28"
+      className="relative scroll-mt-20 overflow-hidden border-t border-[#d4af37]/15 bg-[#030302] py-20 sm:py-28"
     >
-      <div className="pointer-events-none absolute top-0 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-[#d4af37]/[0.06] blur-[140px]" />
+      <div className="pointer-events-none absolute top-0 left-1/2 h-[320px] w-full max-w-[720px] -translate-x-1/2 rounded-full bg-[#d4af37]/[0.06] blur-[110px] sm:h-[420px] sm:blur-[140px]" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="mb-12 flex flex-col items-start justify-between gap-4 border-b border-[#d4af37]/15 pb-8 sm:flex-row sm:items-end">

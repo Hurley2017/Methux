@@ -116,7 +116,7 @@ export function CheckoutModal({
     >
       <div className="absolute inset-0 bg-black/88 backdrop-blur-md" onClick={onClose} />
 
-      <div className="animate-modal-in relative max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-sm border border-[#d4af37]/30 bg-[#090807] p-6 shadow-2xl sm:p-8">
+      <div className="animate-modal-in relative max-h-[92dvh] w-full max-w-xl overflow-x-hidden overflow-y-auto rounded-sm border border-[#d4af37]/30 bg-[#090807] p-5 shadow-2xl sm:p-8">
         <button
           type="button"
           onClick={onClose}
@@ -269,7 +269,7 @@ export function CheckoutModal({
               Instagram DM to confirm availability and payment.
             </p>
 
-            <pre className="mt-5 max-h-48 overflow-y-auto rounded-sm border border-[#d4af37]/20 bg-[#040404] p-4 text-left font-mono text-[11px] leading-relaxed whitespace-pre-wrap text-[#dfd7c8]">
+            <pre className="mt-5 max-h-48 overflow-y-auto rounded-sm border border-[#d4af37]/20 bg-[#040404] p-4 text-left font-mono text-[11px] leading-relaxed break-words whitespace-pre-wrap text-[#dfd7c8]">
               {orderMessage}
             </pre>
 
